@@ -1,0 +1,13 @@
+# IntelliJ / WebStorm / PyCharm project folders
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Node modules (if you are doing web development)
+node_modules/
+
+# Environment secrets
+.env
+
