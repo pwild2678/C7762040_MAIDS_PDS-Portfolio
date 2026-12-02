@@ -3,7 +3,7 @@ import pandas as pd
 from sklearn import model_selection
 from sklearn.linear_model import LogisticRegression
 import pickle
-dataframe = pd.read_csv('diabetes.csv') #renamed to diabetes.csv to match in folder
+dataframe = pd.read_csv('data/diabetes.csv') #renamed to diabetes.csv to match in folder
 
 array = dataframe.values
 X = array[:,0:8]
@@ -17,7 +17,7 @@ model = LogisticRegression(solver='lbfgs', max_iter=1000)
 model.fit(X_train, Y_train)
 
 # save the model to disk
-filename = 'finalized_model.sav'
+filename = 'data/finalized_model.sav'
 pickle.dump(model, open(filename, 'wb'))
 
 loaded_model = pickle.load(open(filename, 'rb'))

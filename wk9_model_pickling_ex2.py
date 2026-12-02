@@ -17,7 +17,7 @@ model = RandomForestRegressor(n_estimators=100, random_state=seed)
 model.fit(X_train, Y_train)
 
 # save the model to disk
-filename = 'finalized_model_AQ.sav'
+filename = 'data/finalized_model_AQ.sav'
 pickle.dump(model, open(filename, 'wb'))
 
 loaded_model = pickle.load(open(filename, 'rb'))

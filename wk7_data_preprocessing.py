@@ -83,7 +83,7 @@ print(df.to_string())
 
 
 '''
-df = pd.read_csv('dirtydata.csv')
+df = pd.read_csv('data/dirtydata.csv')
 df['Date'] = pd.to_datetime(df['Date'], format='mixed') #add format mixed to show correctly.
 df.dropna(subset=['Date'], inplace = True) # remove nat line
 df.loc[7, 'Duration'] = 45
