@@ -9,7 +9,7 @@ from sklearn.neural_network import MLPClassifier
 import warnings
 warnings.filterwarnings('ignore')
 
-data = pd.read_csv('data/diabetes.csv')
+data = pd.read_csv('../data/diabetes.csv')
 print(data.head())
 print(data.columns)
 

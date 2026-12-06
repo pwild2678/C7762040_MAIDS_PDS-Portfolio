@@ -1,3 +1,13 @@
+# Python virtual environments & cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Gradio temporary files & flagged logs
+.gradio/
+flagged/
+
 # IntelliJ / WebStorm / PyCharm project folders
 .idea/
 
@@ -5,9 +15,5 @@
 .DS_Store
 Thumbs.db
 
-# Node modules (if you are doing web development)
-node_modules/
-
 # Environment secrets
 .env
-

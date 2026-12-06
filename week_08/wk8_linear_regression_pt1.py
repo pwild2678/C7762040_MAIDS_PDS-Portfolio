@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 import os
 
 #Read the datasets
-dataset=pd.read_csv("data/weight-height.csv")
+dataset=pd.read_csv("../data/weight-height.csv")
 #Check the dataset
 dataset.head()
 
