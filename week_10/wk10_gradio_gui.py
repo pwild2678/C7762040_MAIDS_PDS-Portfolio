@@ -3,10 +3,10 @@
 import numpy as np
 import pandas as pd
 import gradio as gr
+import warnings
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.neural_network import MLPClassifier
-import warnings
 warnings.filterwarnings('ignore')
 
 data = pd.read_csv('../data/diabetes.csv')

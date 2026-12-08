@@ -4,7 +4,7 @@ from sklearn import model_selection
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestRegressor
 import pickle
-df = pd.read_excel('AirQualityUCI.xlsx')
+df = pd.read_excel('../data/AirQualityUCI.xlsx')
 
 X = df.iloc[:, 2:14]
 Y = df.iloc[:, 14]

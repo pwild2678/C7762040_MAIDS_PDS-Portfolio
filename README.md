@@ -1,14 +1,15 @@
 # Programming for Data Science (PDS) – Project Portfolio
 
 **Course:** MAIDS – Masters in Artificial Intelligence & Data Science  
-**Student ID:** `c7762040`
+**Student ID:** `c7762040`  
+**Final Project Title:** Dynamic Pricing Analysis & Fare Prediction for Rideshare Services (Uber & Lyft)
 
-A 10-week progressive repository covering Python fundamentals for data manipulation, statistical analysis, data cleaning, machine learning, model serialisation, and web app deployment.
+A progressive 10-week repository covering Python best practices, numerical computing, exploratory data analysis, data wrangling, machine learning, model serialisation, and web GUI deployment.
 
 ## Repository Structure
 
 ```text
-├── data/                                    # Datasets used across practical labs
+├── data/                                    # Lab datasets, TaxiRideShare .csv, and pickled models (.sav)
 ├── week_01/                                 # Code quality & initial Iris data exploration
 │   ├── wk1_code_quality.py
 │   └── wk1_pt2_builtin_data.py
@@ -30,16 +31,23 @@ A 10-week progressive repository covering Python fundamentals for data manipulat
 │   └── wk9_model_pickling_ex2.py
 ├── week_10/                                 # Neural network scaling & Gradio deployment
 │   └── wk10_gradio_gui.py
-├── project/                                 # Final Assessment Project Program (In Progress)
+├── project/                                 # Final Assessment Project Program
+│   ├── train_and_evaluate.py                # Preprocessing, EDA/MCT, model comparison & pickling
+│   ├── gradio_app.py                        # Gradio web interface (single & batch CSV prediction)
+│   └── outputs/                             # Generated EDA & model evaluation visualisations
 └── README.md                                # Portfolio & project documentation
 ```
 
-## Final Project Overview *(In Progress)*
+## Final Project Overview
 
-* **Project Title:** *To be confirmed*
-* **Objective:** *To be updated upon completion of the final project program.*
-* **Key Outcome:** *To be updated prior to Final Commit.*
-* **Source Code:** Located in the [`project/`](./project/) directory.
+* **Project Title:** Dynamic Pricing Analysis & Fare Prediction for Rideshare Services (Uber & Lyft)
+* **Objective:** Analyse key pricing drivers (provider, service tier, distance, surge multiplier, time of day, and weather conditions) across 36,000 rideshare records (`TaxiRideShare .csv`) and deploy a predictive web application for single and batch fare estimation.
+* **Methodology:**
+  1. **Data Preprocessing ([`train_and_evaluate.py`](./project/train_and_evaluate.py)):** Standardised mixed datetime formats, coerced corrupted string entries in numeric columns, imputed missing weather attributes using median/mode, removed duplicates, and filtered extreme fare outliers via the $1.5 \times \text{IQR}$ rule (retaining **32,699 clean records**).
+  2. **Exploratory Data Analysis & MCT:** Evaluated mean ($16.20), median ($13.50), mode ($7.00), standard deviation ($8.75), and skewness ($0.764) alongside provider boxplots, service-tier bar charts, and correlation heatmaps saved in [`project/outputs/`](./project/outputs/).
+  3. **Model Comparison & Serialisation:** Benchmarked Multiple Linear Regression against a Random Forest Regressor (`n_estimators=100`, `max_depth=15`) and serialised the winning model bundle (`rideshare_rf_model.sav`) with `pickle`.
+  4. **GUI Deployment ([`gradio_app.py`](./project/gradio_app.py)):** Built an interactive Gradio web interface supporting both single-ride fare estimation and batch CSV uploads with visual fare distribution plots.
+* **Key Outcome:** The **Random Forest Regressor** significantly outperformed the Linear Regression baseline, achieving **$R^2 = 0.9574$** (explaining 95.74% of fare variance), **$\text{RMSE} = \$1.79$**, and **$\text{MAE} = \$1.21$** (compared to Linear Regression's $R^2 = 0.4980$ and $\text{RMSE} = \$6.15$).
 
 ## Weekly Practical Lab Breakdown
 
@@ -60,11 +68,15 @@ A 10-week progressive repository covering Python fundamentals for data manipulat
    git clone <your-repository-url>
    cd <repository-folder>
    ```
+
 2. **Install dependencies:**
    ```bash
-   pip install numpy pandas matplotlib seaborn scikit-learn gradio openpyxl
+   pip install numpy pandas matplotlib seaborn scikit-learn gradio openpyxl "huggingface_hub<0.26.0" "pydantic==2.9.2"
    ```
-3. **Run any weekly lab script (example):**
+
+3. **Run the final project pipeline:**
    ```bash
-   python week_10/wk10_gradio_gui.py
+   cd project
+   python train_and_evaluate.py
+   python gradio_app.py
    ```
