@@ -8,6 +8,9 @@ __pycache__/
 .gradio/
 flagged/
 
+#avoid large output of test data to gihub
+project/outputs/batch_predictions.csv
+
 # IntelliJ / WebStorm / PyCharm project folders
 .idea/
 

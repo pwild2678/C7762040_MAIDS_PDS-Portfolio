@@ -1,4 +1,4 @@
-# Programming for Data Science (PDS) – Project Portfolio
+# Programming for Data Science (PDS) – Programming Skills Portfolio
 
 **Course:** MAIDS – Masters in Artificial Intelligence & Data Science  
 **Student ID:** `c7762040`  
@@ -13,12 +13,15 @@ A progressive 10-week repository covering Python best practices, numerical compu
 ├── week_01/                                 # Code quality & initial Iris data exploration
 │   ├── wk1_code_quality.py
 │   └── wk1_pt2_builtin_data.py
-├── week_02/                                 # NumPy arrays & matrix operations
-│   └── wk2_numpy.py
+├── week_02/                                 # NumPy arrays, slicing & matrix operations
+│   ├── wk2_numpy.py
+│   └── wk2_numpy_pt2.py
 ├── week_03/                                 # Pandas DataFrame slicing, querying & grouping
-│   └── wk3_pandas.py
+│   ├── wk3_pandas.py
+│   └── wk3_pandas_pt2.py
 ├── week_04/                                 # Central tendency, skewness & distributions
 │   └── wk4_MCT.py
+│   └── wk4_MCT_pt2.py
 ├── week_06/                                 # File I/O & CSV/Excel/JSON serialisation
 │   └── wk6_ReadWrite.py
 ├── week_07/                                 # Data cleaning & preprocessing
@@ -52,8 +55,8 @@ A progressive 10-week repository covering Python best practices, numerical compu
 ## Weekly Practical Lab Breakdown
 
 * **[Week 1 – Code Quality & Built-in Data](./week_01/):** Refactored Python functions for PEP 8 compliance and explored the `iris` dataset using Pandas and Seaborn.
-* **[Week 2 – NumPy](./week_02/):** Built multi-dimensional arrays and performed axis-based aggregations (`axis=0` and `axis=1`).
-* **[Week 3 – Pandas](./week_03/):** Conducted exploratory data analysis on the `tips` dataset using `.loc`, `.iloc`, `.query()`, and `.groupby()`.
+* **[Week 2 – NumPy](./week_02/):** Built multi-dimensional arrays, practised indexing/slicing, and performed axis-based aggregations (`axis=0` and `axis=1`).
+* **[Week 3 – Pandas](./week_03/):** Conducted exploratory data analysis on DataFrames using `.loc`, `.iloc`, `.query()`, and `.groupby()`.
 * **[Week 4 – Measures of Central Tendency](./week_04/):** Analysed mean, median, mode, and skewness under outliers, and visualised normal distributions and correlation heatmaps.
 * **[Week 6 – Reading & Writing Data](./week_06/):** Practised Python file handling (`r`, `w`, `a`) and exported DataFrames to `.csv`, `.xlsx`, and `.json`.
 * **[Week 7 – Data Preprocessing](./week_07/):** Cleaned `dirtydata.csv` by resolving missing values, standardising mixed date formats, filtering duration outliers, and removing duplicates.
@@ -68,12 +71,10 @@ A progressive 10-week repository covering Python best practices, numerical compu
    git clone <your-repository-url>
    cd <repository-folder>
    ```
-
 2. **Install dependencies:**
    ```bash
    pip install numpy pandas matplotlib seaborn scikit-learn gradio openpyxl "huggingface_hub<0.26.0" "pydantic==2.9.2"
    ```
-
 3. **Run the final project pipeline:**
    ```bash
    cd project
