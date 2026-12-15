@@ -96,3 +96,5 @@ A progressive repository covering Python best practices, numerical computing, ex
 
 AI was used to structure the project .py files using only coding examples that have been used in each of the weekly lab tutorials. README structure was also researched using generative AI helping drafting and revisions.
 gitignore, even though I was aware of its use, W3Schools and OpenAI was used for creating this and the format.
+
+Final Commit - 15/12/2026
