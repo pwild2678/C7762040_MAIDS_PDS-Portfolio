@@ -26,7 +26,7 @@ A progressive 10-week repository covering Python best practices, numerical compu
 │   └── wk6_ReadWrite.py
 ├── week_07/                                 # Data cleaning & preprocessing
 │   └── wk7_data_preprocessing.py
-├── week_08/                                 # Linear Regression modelling & evaluation
+├── week_08/                     Thats             # Linear Regression modelling & evaluation
 │   ├── wk8_linear_regression_pt1.py
 │   └── wk8_linear_regression_pt2.py
 ├── week_09/                                 # Model serialisation using Pickle
