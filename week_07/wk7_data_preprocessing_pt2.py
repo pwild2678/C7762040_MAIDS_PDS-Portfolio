@@ -1,26 +1,35 @@
-import warnings
-warnings.filterwarnings('ignore')
-
-import ssl
-ssl._create_default_https_context = ssl._create_unverified_context
-
-'''
 import matplotlib
+
 #Checking Matplotlib Version
-#print(matplotlib.__version__)
+print(matplotlib.__version__)
+
 
 import matplotlib.pyplot as plt
 import numpy as np
 
-#xpoints = np.array([0, 6])
-#ypoints = np.array([0, 250])
+xpoints = np.array([0, 6])
+ypoints = np.array([0, 250])
+
+plt.plot(xpoints, ypoints)
+plt.show()
+
+
+import matplotlib.pyplot as plt
+import numpy as np
 
 ypoints = np.array([3, 8, 1, 10, 5, 7])
 
-#plt.plot(xpoints, ypoints)
-plt.plot(ypoints, marker = 'o')
+plt.plot(ypoints)
 plt.show()
 
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+ypoints = np.array([3, 8, 1, 10])
+
+plt.plot(ypoints, marker = 'o')
+plt.show()
 
 
 import numpy as np
@@ -38,7 +47,6 @@ plt.ylabel("Calorie Burnage")
 plt.show()
 
 
-
 #Draw 2 plots on top of each other:
 import matplotlib.pyplot as plt
 import numpy as np
@@ -50,8 +58,8 @@ y = np.array([3, 8, 1, 10])
 plt.subplot(2, 1, 1)
 plt.plot(x,y)
 
-plt.show()
 
+# Draw 6 plots:
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -95,7 +103,6 @@ plt.plot(x,y)
 plt.show()
 
 
-
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -120,7 +127,6 @@ colors = np.array([0, 10, 20, 30, 40, 45, 50, 55, 60, 70, 80, 90, 100])
 plt.scatter(x, y, c=colors, cmap='viridis')
 plt.colorbar()
 plt.show()
-
 
 
 import matplotlib.pyplot as plt
@@ -153,7 +159,6 @@ plt.legend(title = "Four Fruits:")
 plt.show()
 
 
-
 from numpy import random
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -161,6 +166,7 @@ import seaborn as sns
 sns.distplot(random.normal(size=1000), hist=False)
 
 plt.show()
+
 
 # importing packages
 import seaborn as sns
@@ -170,7 +176,8 @@ data = sns.load_dataset("iris")
 
 # draw lineplot
 sns.lineplot(x="sepal_length", y="sepal_width", data=data)
-'''
+
+
 # importing packages
 import seaborn as sns
 import matplotlib.pyplot as plt
@@ -179,7 +186,7 @@ import matplotlib.pyplot as plt
 data = sns.load_dataset("iris")
 
 def graph():
-sns.lineplot(x="sepal_length", y="sepal_width", data=data)
+       sns.lineplot(x="sepal_length", y="sepal_width", data=data)
 
 # Adding the subplot at the specified
 # grid position
@@ -190,4 +197,105 @@ graph()
 # grid position
 plt.subplot(122)
 graph()
+plt.show()
+
+
+# importing packages
+
+import seaborn as sns
+
+import matplotlib.pyplot as plt
+
+
+# loading dataset
+data = sns.load_dataset("iris")
+
+def graph():
+       sns.lineplot(x="sepal_length", y="sepal_width", data=data)
+
+# adding the subplots
+axes1 = plt.subplot2grid (
+(7, 1), (0, 0), rowspan = 2, colspan = 1)
+graph()
+
+axes2 = plt.subplot2grid (
+(7, 1), (2, 0), rowspan = 2, colspan = 1)
+graph()
+
+axes3 = plt.subplot2grid (
+(7, 1), (4, 0), rowspan = 2, colspan = 1)
+graph()
+
+
+# importing packages
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# loading dataset
+data = sns.load_dataset("iris")
+
+plot = sns.FacetGrid(data, col="species")
+plot.map(plt.plot, "sepal_width")
+
+plt.show()
+
+
+# importing packages
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# loading dataset
+
+data = sns.load_dataset("flights")
+
+plot = sns.PairGrid(data)
+plot.map(plt.plot)
+
+plt.show()
+
+
+# importing packages
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# loading dataset
+data = sns.load_dataset("iris")
+
+sns.barplot(x='species', y='sepal_length', data=data)
+plt.show()
+
+
+# importing packages
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# loading dataset
+data = sns.load_dataset("iris")
+
+sns.boxplot(x='species', y='sepal_width', data=data)
+plt.show()
+
+
+# importing packages
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# loading dataset
+data = sns.load_dataset("iris")
+
+sns.pairplot(data=data, hue='species')
+plt.show()
+
+
+# importing packages
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# loading dataset
+data = sns.load_dataset("tips")
+
+# correlation between the different parameters
+tc = data.corr()
+
+sns.heatmap(tc)
 plt.show()
